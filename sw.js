@@ -1,5 +1,5 @@
 /* Momo Interior client intake — offline cache for the Home Screen app. */
-const CACHE_NAME = "momo-intake-offline-v1";
+const CACHE_NAME = "momo-intake-offline-v2";
 const ASSET_PATHS = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const ASSET_PATHS = [
   "./icon-192.png",
   "./icon-512.png",
   "./vendor/jspdf.umd.min.js",
+  "./media.js",
   "./robots.txt",
   "./sw.js"
 ];
