@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Momo Intake">
+  <meta name="theme-color" content="#f6f1ea">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <title>Momo Interior — Client Intake</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%238a4636' width='64' height='64' rx='14'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' fill='white' font-family='Georgia'%3EM%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f3ece3;
+      --paper: #fffdf8;
+      --ink: #2a221d;
+      --muted: #6d5f55;
+      --line: #e2d5c8;
+      --line-strong: #cbb9a8;
+      --clay: #8a4636;
+      --clay-dark: #6f382b;
+      --clay-soft: #f4e4dc;
+      --sage: #3f5b4c;
+      --sage-soft: #e4eee8;
+      --amber: #9a5b12;
+      --amber-soft: #f8ebD6;
+      --danger: #8b2e2e;
+      --shadow: 0 10px 30px rgba(42, 34, 29, 0.08);
+      --radius: 18px;
+      --tap: 52px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", sans-serif;
+      --serif: "Iowan Old Style", Palatino, "Palatino Linotype", "Times New Roman", serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font); }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 18px;
+      line-height: 1.45;
+    }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+    p { margin: 0; }
+    .app {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: calc(16px + var(--safe-top)) 20px calc(24px + var(--safe-bottom));
+    }
+    header.top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+    .brand h1 { font-size: 28px; color: var(--clay-dark); }
+    .brand span { color: var(--muted); font-size: 15px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 12px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      background: var(--clay-soft); color: var(--clay-dark);
+    }
+    .badge.designer { background: var(--sage-soft); color: var(--sage); }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .progress { margin: 0 0 16px; }
+    .progress-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; color: var(--muted); font-size: 15px; font-weight: 600; }
+    .bar { height: 8px; background: #eadfd4; border-radius: 99px; overflow: hidden; }
+    .bar > i { display: block; height: 100%; width: 0; background: var(--clay); border-radius: 99px; transition: width .25s ease; }
+    .step-dots { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+    .step-dots button {
+      border: 0; background: #eadfd4; color: var(--muted);
+      min-height: 40px; padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    }
+    .step-dots button.on { background: var(--clay); color: #fff; }
+    .step-dots button.done { background: var(--clay-soft); color: var(--clay-dark); }
+    h2.step-title { font-size: 30px; margin-bottom: 6px; }
+    .lede { color: var(--muted); margin-bottom: 20px; font-size: 16px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 700px) {
+      .grid.two { grid-template-columns: 1fr 1fr; }
+      .span-2 { grid-column: 1 / -1; }
+    }
+    label.field, .field {
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    label.field > span, .field > .lbl {
+      font-size: 15px; font-weight: 650; color: var(--ink);
+    }
+    .hint { font-size: 13px; color: var(--muted); font-weight: 400; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="password"], textarea, select {
+      width: 100%; min-height: var(--tap);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: #fff;
+      outline: none;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { border-color: var(--clay); box-shadow: 0 0 0 4px var(--clay-soft); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip, .check {
+      appearance: none; border: 1.5px solid var(--line-strong); background: #fff;
+      min-height: 48px; padding: 10px 14px; border-radius: 999px;
+      font-size: 16px; font-weight: 600; color: var(--ink); text-align: left;
+    }
+    .check { border-radius: 14px; display: inline-flex; align-items: center; gap: 8px; }
+    .chip.on, .check.on { background: var(--clay-soft); border-color: var(--clay); color: var(--clay-dark); }
+    .check .box {
+      width: 22px; height: 22px; border: 1.5px solid var(--line-strong); border-radius: 6px; flex: 0 0 22px;
+      display: inline-flex; align-items: center; justify-content: center; background: #fff; font-size: 14px;
+    }
+    .check.on .box { background: var(--clay); border-color: var(--clay); color: #fff; }
+    .actions {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px;
+      position: sticky; bottom: calc(8px + var(--safe-bottom));
+      padding-top: 8px;
+    }
+    .btn {
+      min-height: 56px; padding: 12px 20px; border-radius: 16px;
+      border: 0; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn.primary { background: var(--clay); color: #fff; flex: 1 1 180px; }
+    .btn.primary:active { background: var(--clay-dark); }
+    .btn.secondary { background: #fff; color: var(--ink); border: 1.5px solid var(--line-strong); flex: 1 1 140px; }
+    .btn.sage { background: var(--sage); color: #fff; flex: 1 1 180px; }
+    .btn.ghost { background: transparent; color: var(--muted); }
+    .btn.danger { background: #f8eaea; color: var(--danger); border: 1.5px solid #e4c4c4; }
+    .btn:disabled { opacity: .45; }
+    .center-panel { text-align: center; padding: 36px 18px 24px; }
+    .center-panel h2 { font-size: 34px; margin: 12px 0 10px; }
+    .center-panel p { color: var(--muted); max-width: 460px; margin: 0 auto 18px; }
+    .pin-grid {
+      display: grid; grid-template-columns: repeat(3, 84px); gap: 12px;
+      justify-content: center; margin: 18px auto 8px;
+    }
+    .pin-grid button, .pin-del {
+      width: 84px; height: 84px; border-radius: 50%; border: 0;
+      background: #fff; box-shadow: var(--shadow); font-size: 28px; font-weight: 650;
+    }
+    .pin-dots { display: flex; justify-content: center; gap: 12px; margin: 10px 0 6px; }
+    .pin-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--clay); display: block; }
+    .pin-dots i.filled { background: var(--clay); }
+    .notice {
+      border-radius: 14px; padding: 12px 14px; font-size: 15px; margin: 12px 0;
+    }
+    .notice.info { background: #f3eae2; color: var(--ink); }
+    .notice.warn { background: var(--amber-soft); color: var(--amber); }
+    .notice.ok { background: var(--sage-soft); color: var(--sage); }
+    .notice.err { background: #f8eaea; color: var(--danger); }
+    .room-card { border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 14px; background: #fffcf7; }
+    .room-card h3 { font-size: 22px; margin-bottom: 12px; }
+    .answer { background: #f7f1ea; border-radius: 12px; padding: 10px 12px; white-space: pre-wrap; min-height: 44px; }
+    .answer.empty { color: var(--muted); font-style: italic; }
+    .row-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .flag-btn {
+      min-height: 44px; border-radius: 12px; border: 1.5px solid var(--line-strong);
+      background: #fff; padding: 8px 10px; font-size: 14px; font-weight: 700; white-space: nowrap;
+    }
+    .flag-btn.on { background: var(--amber-soft); border-color: #d9a85a; color: var(--amber); }
+    .flag-tag { display: inline-block; margin-left: 6px; font-size: 12px; font-weight: 700; color: var(--amber); }
+    .designer-tools { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line-strong); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .hidden { display: none !important; }
+
+    .overlay {
+      position: fixed; inset: 0; background: rgba(42, 34, 29, 0.45);
+      display: flex; align-items: flex-end; justify-content: center;
+      z-index: 40; padding: 20px; padding-bottom: calc(20px + var(--safe-bottom));
+    }
+    @media (min-width: 700px) {
+      .overlay { align-items: center; }
+    }
+    .sheet {
+      background: var(--paper); border-radius: 22px; padding: 22px 22px 18px;
+      width: 100%; max-width: 520px; box-shadow: var(--shadow);
+    }
+    .sheet h2 { font-size: 26px; margin-bottom: 8px; }
+    .sheet .choice { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+    .sheet .choice .btn { width: 100%; flex: none; }
+    .pdf-row {
+      display: flex; flex-direction: column; gap: 6px;
+      border: 1.5px solid var(--line); border-radius: 16px; padding: 14px;
+      margin-bottom: 12px; background: #fffcf7;
+    }
+    .pdf-row .meta { color: var(--muted); font-size: 14px; }
+    .pdf-row .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .pdf-row .row-actions .btn { min-height: 48px; flex: 1 1 120px; }
+    .pdf-viewer {
+      position: fixed; inset: 0; background: #2a221d; z-index: 50;
+      display: flex; flex-direction: column;
+    }
+    .pdf-viewer .viewer-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; padding-top: calc(12px + var(--safe-top));
+      background: #2a221d; color: #fff;
+    }
+    .pdf-viewer .viewer-bar span { font-weight: 650; font-size: 15px; }
+    .pdf-viewer iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    @media print {
+      body { background: #fff; }
+      .no-print, header.top .toolbar, .actions, .pin-grid, .step-dots { display: none !important; }
+      .card { box-shadow: none; border: 0; padding: 0; }
+      .app { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app"></div>
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script>
+
+/* ============================================================
+   Momo Interior — Client Intake prototype
+   For use on the designer's iPad at the meeting.
+   ============================================================ */
+
+const CONFIG = {
+  STORAGE_KEY: "momo-intake-v1",
+  SETTINGS_KEY: "momo-intake-settings-v1",
+  PDF_DB: "momo-intake-pdfs",
+  PDF_STORE: "pdfs",
+  /* Disabled-by-default stub for a future fully automatic send.
+     Do not turn this on in the front-end copy that colleagues install.
+     A real relay would keep API secrets on a server, not in this file.
+     See README for what an account, API key, and verified sending domain would involve. */
+  AUTO_EMAIL: {
+    enabled: false,
+    provider: "none", // "none" | "emailjs" | "relay"
+    emailjs: { publicKey: "", serviceId: "", templateId: "" },
+    relayUrl: ""
+  }
+};
+
+const PROPERTY_TYPES = [
+  "HDB BTO", "HDB resale", "Executive condominium", "Private condo", "Landed", "Other"
+];
+const CONDITIONS = ["Bare shell / new BTO", "Developer finishes still in place", "Previously renovated", "Not sure"];
+const PROJECT_TYPES = ["Refresh / styling", "Furnishing only", "Partial renovation", "Full renovation"];
+const ROOMS = [
+  "Living", "Dining", "Kitchen", "Master bedroom", "Bedroom 2", "Bedroom 3",
+  "Study / WFH", "Bathroom", "Ensuite", "Yard / balcony", "Storeroom", "Other"
+];
+const CONTACT_METHODS = ["Call", "WhatsApp", "Email", "SMS"];
+const INVOLVEMENT = ["Hands-on and involved", "Collaborative", "Prefer to leave it to the designer"];
+const ENTERTAIN = ["Rarely", "Occasionally", "Often"];
+const STYLE_WORDS = ["Calm", "Warm", "Bright", "Minimal", "Cosy", "Family-first", "Luxurious", "Practical", "Natural", "Contemporary"];
+const FLOW_ISSUES = [
+  "Entry feels cramped or has no drop zone",
+  "Path cuts through the seating area",
+  "Kitchen feels disconnected from dining / living",
+  "Not enough storage",
+  "Rooms feel dark",
+  "Doors or swing paths clash",
+  "Circulation feels tight",
+  "Work or quiet space is too close to noisy areas",
+  "Kitchen is always on show and feels messy",
+  "Access for furniture or works looks difficult"
+];
+const CONSTRAINTS = [
+  "HDB renovation permit may be needed",
+  "MCST / condo management approval needed",
+  "We may want to hack or move walls",
+  "Wet-area / bathroom / kitchen waterproofing work",
+  "Structural questions (beams, load-bearing walls)",
+  "Facade, window, or air-con condenser rules",
+  "Heritage or conservation limits",
+  "Not sure — please advise"
+];
+const BUDGET_BANDS = [
+  "Under S$30,000", "S$30,000–50,000", "S$50,000–80,000",
+  "S$80,000–120,000", "S$120,000–200,000", "Above S$200,000", "Prefer to discuss in person"
+];
+
+const STEPS = [
+  { id: "contact", title: "You and your household", lede: "Who we should talk to, and who can make decisions." },
+  { id: "property", title: "The property and the project", lede: "Tell us about the home and what you want to do." },
+  { id: "lifestyle", title: "How you live", lede: "We design for daily life, not just a finished look." },
+  { id: "rooms", title: "Room by room", lede: "A short brief for each space in the project." },
+  { id: "flow", title: "Layout and flow", lede: "What works today, what feels awkward, and how rooms should relate." },
+  { id: "style", title: "Style and inspiration", lede: "Images and feelings matter more than style names." },
+  { id: "budget", title: "Budget and priorities", lede: "A realistic range lets us design to it, rather than around it." },
+  { id: "timeline", title: "Timeline and logistics", lede: "Dates, living arrangements, and how the works should run." }
+];
+
+const ROOM_FIELDS = [
+  { id: "currentUse", label: "How is this room used now?", type: "textarea" },
+  { id: "desiredUse", label: "How would you like it to be used?", type: "textarea" },
+  { id: "users", label: "Who uses it, and how many people regularly?", type: "text" },
+  { id: "activities", label: "Main activities or hobbies this room should support", type: "textarea" },
+  { id: "storage", label: "Storage needs or pain points", type: "textarea" },
+  { id: "keep", label: "Furniture, art or fittings to keep", type: "textarea" },
+  { id: "letGo", label: "Things you are happy to replace or let go", type: "textarea" },
+  { id: "services", label: "Lighting, power, plumbing, air-con, AV or smart-home needs", type: "textarea" },
+  { id: "mustHaves", label: "Must-haves for this room", type: "textarea" },
+  { id: "wishList", label: "Nice-to-haves if the budget allows", type: "textarea" },
+  { id: "adjacencies", label: "How should this room relate to the rooms next to it, or to the outdoors?", type: "textarea" }
+];
+
+function blankState() {
+  return {
+    version: 1,
+    phase: "client-form", // client-form | handed-back | designer-review
+    step: 0,
+    submittedAt: null,
+    pdfSavedAt: null,
+    answers: {},
+    rooms: {},
+    designer: { notes: {}, flags: {}, custom: [] },
+    updatedAt: null
+  };
+}
+
+let state = blankState();
+let pinBuffer = "";
+let pinError = "";
+let toast = "";
+let unlockedThisSession = false;
+let showPrintReport = false;
+let settings = { pin: "", email: "", pinSetAt: null };
+let designerPage = "review"; // review | saved-pdfs | settings
+let showSaveChoice = false;
+let pendingSaveAction = null; // "email" | "app" | "both" | null
+let showEmailPrompt = false;
+let emailDraft = "";
+let setupPinFirst = "";
+let setupStage = "create"; // create | confirm
+let viewingPdf = null; // { id, url, name }
+let settingsDraft = { email: "", currentPin: "", newPin: "", confirmPin: "" };
+let settingsMsg = "";
+let pendingReshareId = null;
+
+function loadSettings() {
+  try {
+    const raw = localStorage.getItem(CONFIG.SETTINGS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      settings = Object.assign({ pin: "", email: "", pinSetAt: null }, parsed);
+    }
+  } catch (e) { console.warn("Could not load settings", e); }
+}
+
+function persistSettings() {
+  try { localStorage.setItem(CONFIG.SETTINGS_KEY, JSON.stringify(settings)); }
+  catch (e) { console.warn("Could not save settings", e); }
+}
+
+function load() {
+  loadSettings();
+  try {
+    const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(blankState(), parsed);
+      if (!state.designer) state.designer = { notes: {}, flags: {}, custom: [] };
+      // After a reload, always protect designer notes if the client has submitted.
+      if (state.phase === "designer-review") {
+        state.phase = "handed-back";
+        unlockedThisSession = false;
+      }
+    }
+  } catch (e) { console.warn("Could not load saved intake", e); }
+}
+
+function persist() {
+  state.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state)); }
+  catch (e) { console.warn("Could not save", e); }
+}
+
+function ans(id, fallback) {
+  const v = state.answers[id];
+  if (v === undefined || v === null) return fallback;
+  return v;
+}
+
+function setAns(id, value) {
+  state.answers[id] = value;
+  persist();
+  // Avoid full rerender on every keystroke for text fields: callers decide.
+}
+
+function toggleIn(id, item, single) {
+  if (single) {
+    const cur = Array.isArray(state.answers[id]) ? state.answers[id] : [];
+    setAns(id, cur.length === 1 && cur[0] === item ? [] : [item]);
+    render();
+    return;
+  }
+  const cur = Array.isArray(state.answers[id]) ? state.answers[id].slice() : [];
+  const i = cur.indexOf(item);
+  if (i >= 0) cur.splice(i, 1); else cur.push(item);
+  setAns(id, cur);
+  render();
+}
+
+function selectedRooms() {
+  const list = ans("roomsInScope", []);
+  return Array.isArray(list) ? list : [];
+}
+
+function roomData(room) {
+  if (!state.rooms[room]) state.rooms[room] = {};
+  return state.rooms[room];
+}
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function valText(v) {
+  if (Array.isArray(v)) return v.join(", ");
+  if (v == null || v === "") return "";
+  return String(v);
+}
+
+function fieldId(prefix, id) { return prefix + ":" + id; }
+
+/* ---------- rendering helpers ---------- */
+
+function input(id, label, opts) {
+  opts = opts || {};
+  const typ = opts.type || "text";
+  const ph = opts.placeholder || "";
+  const cls = opts.span ? " field span-2" : " field";
+  const v = esc(ans(id, ""));
+  const flag = flagBtn(id);
+  if (typ === "textarea") {
+    return `<label class="${cls}"><span>${esc(label)}${flag}</span>
+      <textarea id="f-${id}" data-id="${esc(id)}" placeholder="${esc(ph)}">${v}</textarea></label>`;
+  }
+  return `<label class="${cls}"><span>${esc(label)}${flag}</span>
+    <input id="f-${id}" data-id="${esc(id)}" type="${esc(typ)}" value="${v}" placeholder="${esc(ph)}"></label>`;
+}
+
+function select(id, label, options, opts) {
+  opts = opts || {};
+  const v = ans(id, "");
+  const optsHtml = [`<option value="">Select…</option>`].concat(
+    options.map(o => `<option value="${esc(o)}"${o===v?" selected":""}>${esc(o)}</option>`)
+  ).join("");
+  const flag = flagBtn(id);
+  return `<label class="field ${opts.span?"span-2":""}"><span>${esc(label)}${flag}</span>
+    <select id="f-${id}" data-id="${esc(id)}">${optsHtml}</select></label>`;
+}
+
+function chips(id, label, options, opts) {
+  opts = opts || {};
+  const cur = ans(id, []);
+  const set = Array.isArray(cur) ? cur : [];
+  const flag = flagBtn(id);
+  const buttons = options.map(o => {
+    const on = set.indexOf(o) >= 0 ? " on" : "";
+    const single = opts.single ? " data-single=\"1\"" : "";
+    return `<button type="button" class="chip${on}" data-chip="${esc(id)}" data-item="${esc(o)}"${single}>${esc(o)}</button>`;
+  }).join("");
+  return `<div class="field ${opts.span?"span-2":""}"><div class="lbl">${esc(label)}${flag}<div class="hint">${opts.hint || (opts.single ? "Tap one" : "Tap all that apply")}</div></div>
+    <div class="chips">${buttons}</div></div>`;
+}
+
+function checks(id, label, options, opts) {
+  opts = opts || {};
+  const cur = ans(id, []);
+  const set = Array.isArray(cur) ? cur : [];
+  const flag = flagBtn(id);
+  const buttons = options.map(o => {
+    const on = set.indexOf(o) >= 0 ? " on" : "";
+    return `<button type="button" class="check${on}" data-chip="${esc(id)}" data-item="${esc(o)}"><span class="box">${on?"✓":""}</span>${esc(o)}</button>`;
+  }).join("");
+  return `<div class="field ${opts.span?"span-2":""}"><div class="lbl">${esc(label)}${flag}</div>
+    <div class="chips">${buttons}</div></div>`;
+}
+
+function isDesigner() { return state.phase === "designer-review"; }
+function isClient() { return state.phase === "client-form"; }
+
+function flagBtn(id) {
+  if (!isDesigner()) return "";
+  const on = !!(state.designer.flags && state.designer.flags[id]);
+  return `<button type="button" class="flag-btn${on?" on":""}" data-flag="${esc(id)}">${on ? "Flagged: need more detail" : "Need more detail"}</button>`;
+}
+
+function bindTextFields(root) {
+  root.querySelectorAll("input[data-id], textarea[data-id], select[data-id]").forEach(el => {
+    const ev = el.tagName === "SELECT" ? "change" : "input";
+    el.addEventListener(ev, () => { setAns(el.getAttribute("data-id"), el.value); });
+    if (isDesigner()) {
+      el.setAttribute("readonly", "readonly");
+      el.setAttribute("disabled", "disabled");
+    }
+  });
+  root.querySelectorAll("[data-chip]").forEach(el => {
+    if (isDesigner()) { el.disabled = true; return; }
+    el.addEventListener("click", () => toggleIn(el.getAttribute("data-chip"), el.getAttribute("data-item"), el.hasAttribute("data-single")));
+  });
+  root.querySelectorAll("[data-flag]").forEach(el => {
+    el.addEventListener("click", () => {
+      const id = el.getAttribute("data-flag");
+      state.designer.flags[id] = !state.designer.flags[id];
+      persist(); render();
+    });
+  });
+}
+
+/* ---------- step bodies (client) ---------- */
+
+function renderContact() {
+  return `<div class="grid two">
+    ${input("clientNames", "Name(s)")}
+    ${input("phone", "Phone", { type: "tel" })}
+    ${input("email", "Email", { type: "email" })}
+    ${chips("preferredContact", "Preferred way to reach you", CONTACT_METHODS, { hint: "Tap one or more" })}
+    ${input("address", "Project address", { span: true })}
+    ${select("commissioning", "Who is commissioning this project?", ["One person", "A couple", "A family", "A company or trust", "Other"])}
+    ${input("dayToDay", "Day-to-day contact (if more than one person)")}
+    ${input("whoInstructs", "Who can issue instructions and sign off decisions?", { span: true })}
+    ${input("otherDecisionMakers", "Any other decision-makers we should include?")}
+    ${select("involvement", "How involved would you like to be?", INVOLVEMENT)}
+    ${select("priorDesigner", "Have you worked with an interior designer before?", ["No", "Yes — it went well", "Yes — we would do some things differently"])}
+    ${input("priorNotes", "If yes, what should we do differently (or keep doing)?", { type: "textarea", span: true })}
+  </div>`;
+}
+
+function renderProperty() {
+  return `<div class="grid two">
+    ${chips("propertyType", "Property type", PROPERTY_TYPES, { hint: "Tap one", single: true })}
+    ${input("size", "Approximate size (sqm or sqft)")}
+    ${select("tenure", "Do you own or rent the property?", ["Own", "Rent", "Other / not sure"])}
+    ${input("unitAge", "Age of the unit or year of completion, if you know it")}
+    ${select("condition", "Current condition", CONDITIONS)}
+    ${input("stayHorizon", "How long do you plan to stay?")}
+    ${chips("projectType", "Type of project", PROJECT_TYPES, { hint: "Tap the closest match", single: true })}
+    ${checks("roomsInScope", "Which rooms are in scope?", ROOMS, { span: true })}
+    ${input("whyNow", "Why now? What prompted the project?", { type: "textarea", span: true })}
+    ${input("success", "What would make this project a success? (up to three outcomes)", { type: "textarea", span: true })}
+    ${input("mustHaves", "Must-haves", { type: "textarea" })}
+    ${input("wishList", "Wish list (nice to have, not essential)", { type: "textarea" })}
+    ${input("outOfScope", "Anything that should wait for a later phase?", { type: "textarea", span: true })}
+    ${checks("constraints", "Known constraints or approvals", CONSTRAINTS, { span: true })}
+    ${input("plansNotes", "Do you have plans, photos or measurements to show us? Note them here (we can look at them together on this iPad).", { type: "textarea", span: true })}
+  </div>`;
+}
+
+function renderLifestyle() {
+  return `<div class="grid two">
+    ${input("household", "Who lives here? (adults, children and ages)", { type: "textarea", span: true })}
+    ${input("visitors", "Regular visitors or multi-generational use")}
+    ${input("pets", "Pets")}
+    ${input("rhythm", "A typical weekday and weekend — where do people cook, work, gather, rest?", { type: "textarea", span: true })}
+    ${select("wfh", "Does anyone work from home regularly?", ["No", "Yes, occasionally", "Yes, most days"])}
+    ${select("entertaining", "How often do you entertain?", ENTERTAIN)}
+    ${input("entertainingNotes", "Typical guest numbers, formal or casual?", { type: "textarea" })}
+    ${input("hobbies", "Hobbies or activities that need a home in the plan", { type: "textarea" })}
+    ${input("accessibility", "Accessibility, ageing in place, or other special needs", { type: "textarea" })}
+    ${input("allergies", "Allergies or material sensitivities (for example wool, strong smells, VOCs)")}
+    ${input("durability", "Durability needs (children, pets, heavy daily use)")}
+  </div>`;
+}
+
+function renderRooms() {
+  const rooms = selectedRooms();
+  if (!rooms.length) {
+    return `<div class="notice info">Select the rooms in scope on the previous step, and they will appear here as individual briefs.</div>`;
+  }
+  return rooms.map(room => {
+    const data = roomData(room);
+    const fields = ROOM_FIELDS.map(f => {
+      const id = "room:" + room + ":" + f.id;
+      const v = esc(data[f.id] || "");
+      const flag = flagBtn(id);
+      if (f.type === "textarea") {
+        return `<label class="field"><span>${esc(f.label)}${flag}</span>
+          <textarea data-room="${esc(room)}" data-rf="${esc(f.id)}">${v}</textarea></label>`;
+      }
+      return `<label class="field"><span>${esc(f.label)}${flag}</span>
+        <input type="text" data-room="${esc(room)}" data-rf="${esc(f.id)}" value="${v}"></label>`;
+    }).join("");
+    return `<section class="room-card"><h3>${esc(room)}</h3><div class="grid two">${fields}</div></section>`;
+  }).join("");
+}
+
+function renderFlow() {
+  return `<div class="grid two">
+    ${input("worksNow", "What works well in the current layout?", { type: "textarea" })}
+    ${input("frustrating", "What is frustrating or awkward?", { type: "textarea" })}
+    ${checks("flowIssues", "Common flow issues — tick any that feel familiar", FLOW_ISSUES, { span: true })}
+    ${input("shouldBeNear", "Which rooms should be close to each other?", { type: "textarea" })}
+    ${input("shouldBeApart", "Which rooms should be more separate (quiet vs noisy, private vs public)?", { type: "textarea" })}
+    ${input("openPlan", "If the space is open-plan, how should cooking, dining, sitting, work or play be zoned?", { type: "textarea", span: true })}
+    ${input("tightSpots", "Tight spots, awkward doors, dark corners, or leftover space", { type: "textarea", span: true })}
+    ${input("accessNotes", "Access for works or large furniture (lift, stairs, parking, loading)", { type: "textarea", span: true })}
+  </div>`;
+}
+
+function renderStyle() {
+  return `<div class="grid two">
+    ${chips("feelWords", "Words for how the home should feel", STYLE_WORDS, { hint: "Tap any that fit — you can also write your own below" })}
+    ${input("feelOther", "Other words, or a short description of the feeling you want", { type: "textarea", span: true })}
+    ${input("coloursUse", "Colours you would like to see")}
+    ${input("coloursAvoid", "Colours you would rather avoid")}
+    ${input("materialsUse", "Materials or finishes you are drawn to")}
+    ${input("materialsAvoid", "Materials or finishes to avoid")}
+    ${input("inspiration", "Inspiration links (Pinterest, Instagram, Houzz or a folder). For each, say what you like — even if it is only one detail.", { type: "textarea", span: true })}
+    ${input("antiInspiration", "Anything you definitely do not want (images or a short description)", { type: "textarea", span: true })}
+    ${chips("sustainability", "Sustainability or wellness preferences", ["Low-VOC / non-toxic", "Natural materials", "Vintage or reuse first", "Energy-efficient lighting", "No strong preference"], { hint: "Optional" })}
+    ${input("brands", "Preferred brands, pieces, or items you already love and want to include", { type: "textarea", span: true })}
+  </div>`;
+}
+
+function renderBudget() {
+  return `<div class="grid two">
+    ${chips("budgetBand", "Working budget range (all-in, if you can)", BUDGET_BANDS, { hint: "This is a starting point, not a quote", single: true })}
+    ${input("budgetIncludes", "What does that range include? (works, carpentry, furnishings, fees, contingency)", { type: "textarea", span: true })}
+    ${select("budgetFlex", "How flexible is the budget?", ["Fairly firm", "Some flexibility", "Open, depending on the design"])}
+    ${input("investSave", "Where would you rather invest, and where would you rather save?", { type: "textarea", span: true })}
+    ${select("phasingOk", "If the vision exceeds the budget, are you open to doing the work in phases?", ["Yes", "Prefer to do it all at once", "Not sure"])}
+  </div>`;
+}
+
+function renderTimeline() {
+  return `<div class="grid two">
+    ${input("idealDate", "Ideal completion or move-in date", { type: "text", placeholder: "For example June 2027, or before Chinese New Year" })}
+    ${input("hardDeadlines", "Hard deadlines or blackout dates (travel, exams, festivities)", { type: "textarea" })}
+    ${select("allOrPhases", "Would you like the work done all at once, or in phases?", ["All at once", "In phases", "Not sure yet"])}
+    ${select("liveIn", "Will you live in during the works, or move out?", ["Live in", "Move out", "Not sure yet"])}
+    ${input("tempFacilities", "Do you need a temporary kitchen or bathroom?", { type: "textarea" })}
+    ${input("furnitureStorage", "Storage of existing furniture during the works")}
+    ${input("otherTrades", "Other trades or consultants already engaged or booked", { type: "textarea", span: true })}
+    ${input("anythingElse", "Anything else we should know before we start?", { type: "textarea", span: true })}
+  </div>`;
+}
+
+const STEP_RENDER = {
+  contact: renderContact,
+  property: renderProperty,
+  lifestyle: renderLifestyle,
+  rooms: renderRooms,
+  flow: renderFlow,
+  style: renderStyle,
+  budget: renderBudget,
+  timeline: renderTimeline
+};
+
+/* ---------- designer extras per section ---------- */
+
+function designerBlock(stepId) {
+  if (!isDesigner()) return "";
+  const note = esc((state.designer.notes && state.designer.notes[stepId]) || "");
+  const customs = (state.designer.custom || []).filter(c => c.sectionId === stepId);
+  const customHtml = customs.map(c => `
+    <div class="field span-2" style="margin-top:8px">
+      <span class="lbl">Added question</span>
+      <input type="text" data-cq="${esc(c.id)}" data-ck="question" value="${esc(c.question)}" placeholder="Question">
+      <textarea data-cq="${esc(c.id)}" data-ck="answer" placeholder="Client's answer or your note" style="margin-top:8px">${esc(c.answer || "")}</textarea>
+      <button type="button" class="btn ghost" data-delq="${esc(c.id)}" style="min-height:44px;justify-content:flex-start">Remove this question</button>
+    </div>`).join("");
+  return `<div class="designer-tools">
+    <label class="field"><span>Designer notes for this section</span>
+      <textarea data-dnote="${esc(stepId)}" placeholder="Your notes, observations, or follow-ups">${note}</textarea>
+    </label>
+    ${customHtml}
+    <button type="button" class="btn secondary" id="add-q-${esc(stepId)}" style="margin-top:10px;flex:0 0 auto">Add a supplemental question</button>
+  </div>`;
+}
+
+function bindDesignerBlocks(root) {
+  root.querySelectorAll("[data-dnote]").forEach(el => {
+    el.addEventListener("input", () => {
+      state.designer.notes[el.getAttribute("data-dnote")] = el.value;
+      persist();
+    });
+  });
+  root.querySelectorAll("[data-cq]").forEach(el => {
+    el.addEventListener("input", () => {
+      const id = el.getAttribute("data-cq");
+      const key = el.getAttribute("data-ck");
+      const q = (state.designer.custom || []).find(c => c.id === id);
+      if (q) { q[key] = el.value; persist(); }
+    });
+  });
+  root.querySelectorAll("[data-delq]").forEach(el => {
+    el.addEventListener("click", () => {
+      const id = el.getAttribute("data-delq");
+      state.designer.custom = (state.designer.custom || []).filter(c => c.id !== id);
+      persist(); render();
+    });
+  });
+  STEPS.forEach(s => {
+    const btn = root.querySelector("#add-q-" + s.id);
+    if (btn) btn.addEventListener("click", () => {
+      state.designer.custom = state.designer.custom || [];
+      state.designer.custom.push({ id: "q" + Date.now(), sectionId: s.id, question: "", answer: "" });
+      persist(); render();
+    });
+  });
+}
+
+function bindRoomFields(root) {
+  root.querySelectorAll("[data-room]").forEach(el => {
+    const ev = "input";
+    el.addEventListener(ev, () => {
+      const room = el.getAttribute("data-room");
+      const rf = el.getAttribute("data-rf");
+      roomData(room)[rf] = el.value;
+      persist();
+    });
+    if (isDesigner()) {
+      el.setAttribute("readonly", "readonly");
+      el.setAttribute("disabled", "disabled");
+    }
+  });
+}
+
+/* ---------- screens ---------- */
+
+function headerBar(modeLabel, designer) {
+  return `<header class="top">
+    <div class="brand"><h1>Momo Interior</h1><span>Client intake</span></div>
+    <div class="badge${designer ? " designer" : ""}">${esc(modeLabel)}</div>
+  </header>`;
+}
+
+function progressBar() {
+  const n = STEPS.length;
+  const i = state.step;
+  const pct = Math.round(((i + (isDesigner() ? n : 0)) / n) * (isDesigner() ? 100 : ((i) / (n - 1)) * 100));
+  const width = isDesigner() ? 100 : Math.round((i / (n - 1)) * 100);
+  const dots = STEPS.map((s, idx) => {
+    const cls = idx === i ? "on" : (idx < i ? "done" : "");
+    return `<button type="button" class="${cls}" data-goto="${idx}">${idx + 1}. ${esc(s.title.split(" ")[0])}</button>`;
+  }).join("");
+  return `<div class="progress">
+    <div class="progress-top"><span>Step ${i + 1} of ${n}</span><span>${esc(STEPS[i].title)}</span></div>
+    <div class="bar"><i style="width:${width}%"></i></div>
+    <div class="step-dots">${dots}</div>
+  </div>`;
+}
+
+function renderClientForm() {
+  const s = STEPS[state.step];
+  const last = state.step === STEPS.length - 1;
+  return `${headerBar("Client form", false)}
+    ${progressBar()}
+    <div class="card">
+      <h2 class="step-title">${esc(s.title)}</h2>
+      <p class="lede">${esc(s.lede)}</p>
+      ${STEP_RENDER[s.id]()}
+      ${designerBlock(s.id)}
+      <div class="actions no-print">
+        <button type="button" class="btn secondary" id="btn-back" ${state.step===0?"disabled":""}>Back</button>
+        ${last
+          ? `<button type="button" class="btn primary" id="btn-submit">Submit and hand back</button>`
+          : `<button type="button" class="btn primary" id="btn-next">Next</button>`}
+      </div>
+      <p class="hint" style="margin-top:10px">Your answers are saved on this iPad as you go. When you finish, please hand the iPad back to your designer.</p>
+    </div>`;
+}
+
+function renderHandedBack() {
+  const dots = [0,1,2,3].map(i => `<i class="${i < pinBuffer.length ? "filled" : ""}"></i>`).join("");
+  const keys = [1,2,3,4,5,6,7,8,9,"",0,"⌫"].map(k => {
+    if (k === "") return `<span></span>`;
+    const cls = k === "⌫" ? "pin-del" : "";
+    return `<button type="button" class="${cls}" data-pin="${esc(String(k))}">${k}</button>`;
+  }).join("");
+  return `${headerBar("Please hand back", false)}
+    <div class="card center-panel">
+      <p class="badge">Thank you</p>
+      <h2>Please hand this iPad back to your designer</h2>
+      <p>Your answers have been saved on this device. The next step is for your designer only.</p>
+      <div class="notice info">Designer unlock is protected by a PIN so client notes stay private.</div>
+      <div class="pin-dots" aria-label="PIN progress">${dots}</div>
+      ${pinError ? `<div class="notice err">${esc(pinError)}</div>` : ""}
+      <div class="pin-grid">${keys}</div>
+      <div class="notice info" style="margin-top:18px;text-align:left">
+        Unlock with the 4-digit designer PIN set on this iPad in Settings. Each device has its own PIN. This is only a casual lock, not strong security.
+      </div>
+    </div>`;
+}
+
+function flaggedCount() {
+  return Object.keys(state.designer.flags || {}).filter(k => state.designer.flags[k]).length;
+}
+
+function renderDesignerReview() {
+  const s = STEPS[state.step];
+  const flags = flaggedCount();
+  const saved = state.pdfSavedAt ? `<div class="notice ok">PDF last saved ${esc(formatWhen(state.pdfSavedAt))}. Emailed copies are the safest backup — iOS may clear this app's storage if it sits unused for weeks.</div>` : `<div class="notice warn">Save or email a PDF before starting a new client, so this brief is not lost.</div>`;
+  return `${headerBar("Designer review", true)}
+    <div class="toolbar no-print">
+      <button type="button" class="btn secondary" id="btn-lock">Lock designer notes</button>
+      <button type="button" class="btn secondary" id="btn-saved">Saved PDFs</button>
+      <button type="button" class="btn secondary" id="btn-settings">Settings</button>
+      <button type="button" class="btn secondary" id="btn-export">Export JSON backup</button>
+      <button type="button" class="btn secondary" id="btn-import">Import JSON</button>
+      <input type="file" id="import-file" accept="application/json" class="hidden">
+    </div>
+    ${progressBar()}
+    <div class="card">
+      <h2 class="step-title">${esc(s.title)}</h2>
+      <p class="lede">Client answers are locked. Add notes, flag anything that needs more detail, or include a supplemental question from the conversation.</p>
+      ${flags ? `<div class="notice warn">${flags} item${flags===1?"":"s"} flagged as needing more detail.</div>` : ""}
+      ${STEP_RENDER[s.id]()}
+      ${designerBlock(s.id)}
+      <div class="actions no-print">
+        <button type="button" class="btn secondary" id="btn-back" ${state.step===0?"disabled":""}>Back</button>
+        <button type="button" class="btn secondary" id="btn-next" ${state.step===STEPS.length-1?"disabled":""}>Next section</button>
+        <button type="button" class="btn sage" id="btn-save">Save</button>
+        <button type="button" class="btn secondary" id="btn-print">Print / system PDF</button>
+        <button type="button" class="btn danger" id="btn-reset">Start new client</button>
+      </div>
+      ${saved}
+      <div id="mail-msg"></div>
+    </div>`;
+}
+
+function formatWhen(iso) {
+  try {
+    const d = new Date(iso);
+    return d.toLocaleString("en-SG", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Singapore" }) + " SGT";
+  } catch (e) { return iso; }
+}
+
+/* ---------- collect a flat report ---------- */
+
+function reportSections() {
+  const out = [];
+  function push(title, rows) {
+    const cleaned = rows.filter(r => r);
+    out.push({ title, rows: cleaned });
+  }
+  function row(label, id) {
+    const v = valText(state.answers[id]);
+    return { label, id, value: v, flagged: !!(state.designer.flags && state.designer.flags[id]) };
+  }
+  push("You and your household", [
+    row("Name(s)", "clientNames"), row("Phone", "phone"), row("Email", "email"),
+    row("Preferred contact", "preferredContact"), row("Project address", "address"),
+    row("Who is commissioning", "commissioning"), row("Day-to-day contact", "dayToDay"),
+    row("Who can issue instructions", "whoInstructs"), row("Other decision-makers", "otherDecisionMakers"),
+    row("Involvement", "involvement"), row("Worked with a designer before", "priorDesigner"),
+    row("Notes on previous experience", "priorNotes")
+  ]);
+  push("The property and the project", [
+    row("Property type", "propertyType"), row("Size", "size"), row("Tenure", "tenure"),
+    row("Age / year", "unitAge"), row("Condition", "condition"), row("How long they will stay", "stayHorizon"),
+    row("Project type", "projectType"), row("Rooms in scope", "roomsInScope"),
+    row("Why now", "whyNow"), row("Success looks like", "success"),
+    row("Must-haves", "mustHaves"), row("Wish list", "wishList"),
+    row("Later phase / out of scope", "outOfScope"), row("Known constraints", "constraints"),
+    row("Plans / photos / measurements", "plansNotes")
+  ]);
+  push("How you live", [
+    row("Household", "household"), row("Visitors", "visitors"), row("Pets", "pets"),
+    row("Daily rhythm", "rhythm"), row("Work from home", "wfh"),
+    row("Entertaining", "entertaining"), row("Entertaining notes", "entertainingNotes"),
+    row("Hobbies", "hobbies"), row("Accessibility", "accessibility"),
+    row("Allergies / sensitivities", "allergies"), row("Durability", "durability")
+  ]);
+  selectedRooms().forEach(room => {
+    const data = roomData(room);
+    const rows = ROOM_FIELDS.map(f => {
+      const id = "room:" + room + ":" + f.id;
+      return { label: f.label, id, value: data[f.id] || "", flagged: !!(state.designer.flags && state.designer.flags[id]) };
+    });
+    push("Room: " + room, rows);
+  });
+  push("Layout and flow", [
+    row("What works now", "worksNow"), row("What is frustrating", "frustrating"),
+    row("Flow issues", "flowIssues"), row("Rooms that should be near", "shouldBeNear"),
+    row("Rooms that should be apart", "shouldBeApart"), row("Open-plan zoning", "openPlan"),
+    row("Tight spots", "tightSpots"), row("Access for works", "accessNotes")
+  ]);
+  push("Style and inspiration", [
+    row("Feel words", "feelWords"), row("Other feeling", "feelOther"),
+    row("Colours to use", "coloursUse"), row("Colours to avoid", "coloursAvoid"),
+    row("Materials to use", "materialsUse"), row("Materials to avoid", "materialsAvoid"),
+    row("Inspiration", "inspiration"), row("Do not want", "antiInspiration"),
+    row("Sustainability / wellness", "sustainability"), row("Preferred brands or pieces", "brands")
+  ]);
+  push("Budget and priorities", [
+    row("Budget range", "budgetBand"), row("What the range includes", "budgetIncludes"),
+    row("Flexibility", "budgetFlex"), row("Invest vs save", "investSave"),
+    row("Open to phasing", "phasingOk")
+  ]);
+  push("Timeline and logistics", [
+    row("Ideal completion", "idealDate"), row("Hard deadlines / blackouts", "hardDeadlines"),
+    row("All at once or phases", "allOrPhases"), row("Live in or move out", "liveIn"),
+    row("Temporary facilities", "tempFacilities"), row("Furniture storage", "furnitureStorage"),
+    row("Other trades", "otherTrades"), row("Anything else", "anythingElse")
+  ]);
+  return out;
+}
+
+/* ---------- PDF / print / email ---------- */
+
+function briefTitle() {
+  const name = valText(state.answers.clientNames) || "Client";
+  const addr = valText(state.answers.address);
+  return "Momo Interior — Client brief — " + name + (addr ? " — " + addr : "");
+}
+
+function markPdfSaved() {
+  state.pdfSavedAt = new Date().toISOString();
+  persist();
+}
+
+function filename() {
+  const name = (valText(state.answers.clientNames) || "client").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+  const d = new Date();
+  const stamp = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  return "Momo-Interior-brief-" + name + "-" + stamp + ".pdf";
+}
+
+function sectionIdFromTitle(title) {
+  if (title.indexOf("Room:") === 0) return "rooms";
+  const map = {
+    "You and your household": "contact",
+    "The property and the project": "property",
+    "How you live": "lifestyle",
+    "Layout and flow": "flow",
+    "Style and inspiration": "style",
+    "Budget and priorities": "budget",
+    "Timeline and logistics": "timeline"
+  };
+  return map[title] || "";
+}
+
+function pinIsSet() {
+  return !!(settings.pin && /^\d{4}$/.test(settings.pin));
+}
+
+function generatePdf() {
+  const lib = window.jspdf && window.jspdf.jsPDF;
+  if (!lib) return { error: "offline" };
+  try {
+    const doc = new lib({ unit: "pt", format: "a4" });
+    const pageW = doc.internal.pageSize.getWidth();
+    const pageH = doc.internal.pageSize.getHeight();
+    const m = 48;
+    let y = m;
+    function newPage() { doc.addPage(); y = m; }
+    function ensure(h) { if (y + h > pageH - m) newPage(); }
+    function wrap(text, font, size, x, maxW) {
+      doc.setFont(font, "normal");
+      doc.setFontSize(size);
+      return doc.splitTextToSize(String(text || ""), maxW);
+    }
+    function addHeading(text) {
+      ensure(36);
+      doc.setFont("times", "bold");
+      doc.setFontSize(16);
+      doc.setTextColor(111, 56, 43);
+      doc.text(text, m, y);
+      y += 20;
+      doc.setDrawColor(226, 213, 200);
+      doc.line(m, y - 10, pageW - m, y - 10);
+    }
+    function addLabelValue(label, value, flagged) {
+      const labelLines = wrap(label + (flagged ? "  [NEEDS MORE DETAIL]" : ""), "helvetica", 9, m, pageW - 2 * m);
+      const val = value && String(value).trim() ? String(value) : "—";
+      const valLines = wrap(val, "helvetica", 11, m, pageW - 2 * m);
+      ensure(14 + labelLines.length * 12 + valLines.length * 15);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9);
+      doc.setTextColor(flagged ? 154 : 109, flagged ? 91 : 95, flagged ? 18 : 85);
+      doc.text(labelLines, m, y); y += labelLines.length * 12;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(11);
+      doc.setTextColor(42, 34, 29);
+      doc.text(valLines, m, y); y += valLines.length * 15 + 8;
+    }
+    doc.setFont("times", "bold");
+    doc.setFontSize(22);
+    doc.setTextColor(111, 56, 43);
+    doc.text("Momo Interior", m, y); y += 28;
+    doc.setFontSize(16);
+    doc.setTextColor(42, 34, 29);
+    doc.text("Client intake brief", m, y); y += 22;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(11);
+    const meta = [
+      "Client: " + (valText(state.answers.clientNames) || "—"),
+      "Address: " + (valText(state.answers.address) || "—"),
+      "Submitted: " + (state.submittedAt ? formatWhen(state.submittedAt) : "—"),
+      "Generated: " + formatWhen(new Date().toISOString())
+    ];
+    meta.forEach(line => { doc.text(line, m, y); y += 16; });
+    y += 10;
+
+    reportSections().forEach(sec => {
+      addHeading(sec.title);
+      sec.rows.forEach(r => addLabelValue(r.label, r.value, r.flagged));
+      const note = state.designer.notes && state.designer.notes[sectionIdFromTitle(sec.title)];
+      if (note && note.trim()) addLabelValue("Designer notes", note, false);
+      const customs = (state.designer.custom || []).filter(c => c.sectionId === sectionIdFromTitle(sec.title));
+      customs.forEach(c => {
+        if ((c.question || "").trim() || (c.answer || "").trim()) {
+          addLabelValue("Supplemental: " + (c.question || "Question"), c.answer || "", false);
+        }
+      });
+      y += 4;
+    });
+
+    const name = filename();
+    const dataUri = doc.output("datauristring");
+    const bytes = doc.output("arraybuffer");
+    const blob = new Blob([bytes], { type: "application/pdf" });
+    const file = new File([blob], name, { type: "application/pdf" });
+    const payload = { name: name, dataUri: dataUri, bytes: bytes.byteLength, blob: blob, file: file };
+    window.__momoLastPdf = { name: name, dataUri: dataUri, bytes: bytes.byteLength };
+    return payload;
+  } catch (err) {
+    console.error("PDF generation failed", err);
+    return { error: String(err) };
+  }
+}
+
+function downloadPdfBlob(blob, name) {
+  if (window.__momoSkipDownload) return;
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+}
+
+function designerEmail() {
+  return (settings.email || "").trim();
+}
+
+function shareText(email) {
+  const to = (email || "").trim();
+  return to
+    ? "Please send this Momo Interior client brief to " + to + "."
+    : "Momo Interior client intake brief.";
+}
+
+function canShareFiles(file) {
+  try {
+    return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+  } catch (e) {
+    return false;
+  }
+}
+
+async function maybeAutoEmail(payload) {
+  /* Stub only. Never sends unless a colleague later enables AUTO_EMAIL and
+     hosts a relay that holds the secret key. This front-end must not contain API secrets. */
+  if (!CONFIG.AUTO_EMAIL || !CONFIG.AUTO_EMAIL.enabled) return { skipped: true };
+  const email = designerEmail();
+  if (!email) return { skipped: true, reason: "no-email" };
+  try {
+    if (CONFIG.AUTO_EMAIL.provider === "relay" && CONFIG.AUTO_EMAIL.relayUrl) {
+      const body = new FormData();
+      body.append("to", email);
+      body.append("subject", briefTitle());
+      body.append("text", shareText(email));
+      body.append("file", payload.file, payload.name);
+      const res = await fetch(CONFIG.AUTO_EMAIL.relayUrl, { method: "POST", body: body });
+      return { skipped: false, ok: res.ok };
+    }
+    if (CONFIG.AUTO_EMAIL.provider === "emailjs" && window.emailjs && CONFIG.AUTO_EMAIL.emailjs.publicKey) {
+      return { skipped: false, ok: false, reason: "emailjs-not-wired" };
+    }
+  } catch (e) {
+    return { skipped: false, ok: false, error: String(e) };
+  }
+  return { skipped: true };
+}
+
+async function shareOrFallbackPdf(payload) {
+  const email = designerEmail();
+  const title = briefTitle();
+  const text = shareText(email);
+  window.__momoLastShare = { attempted: true, method: null, ok: false, email: email };
+  if (canShareFiles(payload.file)) {
+    try {
+      await navigator.share({ files: [payload.file], title: title, text: text });
+      window.__momoLastShare = { attempted: true, method: "share", ok: true, email: email };
+      return { method: "share", ok: true };
+    } catch (e) {
+      if (e && e.name === "AbortError") {
+        window.__momoLastShare = { attempted: true, method: "share", ok: false, aborted: true, email: email };
+        return { method: "share", ok: false, aborted: true };
+      }
+      console.warn("Share failed, using download + mailto fallback", e);
+    }
+  }
+  downloadPdfBlob(payload.blob, payload.name);
+  const to = email ? encodeURIComponent(email) : "";
+  const body = encodeURIComponent(
+    "Please attach the PDF that was just downloaded (or is in your Files app). " +
+    "A mailto link cannot attach files.\n\n" +
+    (email ? "Send to: " + email + "\n\n" : "") +
+    textSummary().slice(0, 1200)
+  );
+  const mailto = "mailto:" + to + "?subject=" + encodeURIComponent(title) + "&body=" + body;
+  window.__momoLastShare = { attempted: true, method: "fallback", ok: true, email: email, mailto: mailto };
+  if (!window.__momoSkipMailto) {
+    setTimeout(() => { window.location.href = mailto; }, 250);
+  }
+  return { method: "fallback", ok: true, mailto: mailto };
+}
+
+function openPdfDb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(CONFIG.PDF_DB, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(CONFIG.PDF_STORE)) {
+        db.createObjectStore(CONFIG.PDF_STORE, { keyPath: "id" });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbPutPdf(record) {
+  const db = await openPdfDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(CONFIG.PDF_STORE, "readwrite");
+    tx.oncomplete = () => { db.close(); resolve(record.id); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+    tx.objectStore(CONFIG.PDF_STORE).put(record);
+  });
+}
+
+async function idbListPdfs() {
+  const db = await openPdfDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(CONFIG.PDF_STORE, "readonly");
+    const req = tx.objectStore(CONFIG.PDF_STORE).getAll();
+    req.onsuccess = () => {
+      db.close();
+      const rows = req.result || [];
+      rows.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+      resolve(rows);
+    };
+    req.onerror = () => { db.close(); reject(req.error); };
+  });
+}
+
+async function idbGetPdf(id) {
+  const db = await openPdfDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(CONFIG.PDF_STORE, "readonly");
+    const req = tx.objectStore(CONFIG.PDF_STORE).get(id);
+    req.onsuccess = () => { db.close(); resolve(req.result || null); };
+    req.onerror = () => { db.close(); reject(req.error); };
+  });
+}
+
+async function idbDeletePdf(id) {
+  const db = await openPdfDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(CONFIG.PDF_STORE, "readwrite");
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+    tx.objectStore(CONFIG.PDF_STORE).delete(id);
+  });
+}
+
+async function savePdfInApp(payload) {
+  const rec = {
+    id: "pdf-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+    clientName: valText(state.answers.clientNames) || "Client",
+    address: valText(state.answers.address) || "",
+    filename: payload.name,
+    createdAt: new Date().toISOString(),
+    size: payload.bytes,
+    blob: payload.blob
+  };
+  await idbPutPdf(rec);
+  window.__momoLastSavedId = rec.id;
+  return rec;
+}
+
+function openSaveChoice() {
+  showSaveChoice = true;
+  pendingSaveAction = null;
+  showEmailPrompt = false;
+  render();
+}
+
+function closeOverlays() {
+  showSaveChoice = false;
+  showEmailPrompt = false;
+  pendingSaveAction = null;
+  render();
+}
+
+function chooseSaveAction(action) {
+  pendingSaveAction = action;
+  showSaveChoice = false;
+  if ((action === "email" || action === "both") && !designerEmail()) {
+    emailDraft = "";
+    showEmailPrompt = true;
+    render();
+    return;
+  }
+  render();
+  runPendingSave();
+}
+
+async function saveEmailAndContinue() {
+  const email = (emailDraft || "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    toast = "Please enter a valid email address for this iPad.";
+    render();
+    return;
+  }
+  settings.email = email;
+  persistSettings();
+  showEmailPrompt = false;
+  render();
+  if (pendingReshareId) {
+    const id = pendingReshareId;
+    pendingReshareId = null;
+    await shareSavedPdf(id);
+    return;
+  }
+  await runPendingSave();
+}
+
+async function runPendingSave() {
+  const action = pendingSaveAction;
+  pendingSaveAction = null;
+  if (!action) return;
+  const payload = generatePdf();
+  if (!payload || payload.error) {
+    toast = payload && payload.error === "offline"
+      ? "PDF library did not load (the iPad may be offline). Use Print / system PDF instead."
+      : "Could not build the PDF. Try Print / system PDF.";
+    render();
+    return;
+  }
+  let savedOk = false;
+  let shareResult = null;
+  try {
+    if (action === "app" || action === "both") {
+      await savePdfInApp(payload);
+      savedOk = true;
+    }
+    if (action === "email" || action === "both") {
+      shareResult = await shareOrFallbackPdf(payload);
+      await maybeAutoEmail(payload);
+    }
+  } catch (e) {
+    console.error(e);
+    toast = "Something went wrong while saving. " + (e && e.message ? e.message : "");
+    render();
+    return;
+  }
+  markPdfSaved();
+  const parts = [];
+  if (savedOk) parts.push("saved in the app");
+  if (shareResult && shareResult.aborted) parts.push("the share sheet was cancelled");
+  else if (shareResult && shareResult.method === "share" && shareResult.ok) parts.push("the iPad share sheet opened — choose Mail to send the PDF attached");
+  else if (shareResult && shareResult.method === "fallback") parts.push("the PDF was downloaded; a mail draft was opened because this device cannot attach files through the share sheet (mailto cannot attach files either — please attach the PDF yourself)");
+  toast = parts.length ? "Brief " + parts.join(", and ") + "." : "PDF ready.";
+  if (savedOk && action !== "email") designerPage = designerPage === "review" ? "review" : designerPage;
+  render();
+}
+
+function renderSaveChoice() {
+  return `<div class="overlay no-print" id="save-overlay">
+    <div class="sheet" role="dialog" aria-labelledby="save-choice-title">
+      <h2 id="save-choice-title">How do you want to save this brief?</h2>
+      <p class="lede">Choose each time. Nothing is pre-selected, so every colleague on their own iPad makes a conscious choice.</p>
+      <div class="choice">
+        <button type="button" class="btn sage" id="choice-email" aria-pressed="false">Email PDF</button>
+        <button type="button" class="btn secondary" id="choice-app" aria-pressed="false">Save in app</button>
+        <button type="button" class="btn primary" id="choice-both" aria-pressed="false">Both</button>
+        <button type="button" class="btn ghost" id="choice-cancel">Cancel</button>
+      </div>
+      <p class="hint">Email opens the iPad share sheet so you can pick Mail, with the PDF already attached. Save in app keeps a copy on this iPad (PIN-protected). iOS may clear in-app copies if this Home Screen app sits unused for weeks — an emailed copy is the safe backup.</p>
+    </div>
+  </div>`;
+}
+
+function renderEmailPrompt() {
+  return `<div class="overlay no-print" id="email-overlay">
+    <div class="sheet" role="dialog" aria-labelledby="email-prompt-title">
+      <h2 id="email-prompt-title">Set a receiving email for this iPad</h2>
+      <p class="lede">No email is stored until you add one. This address stays on this device only, and is used to prefill Mail or a mailto draft. You can change it later in Settings.</p>
+      <label class="field"><span>Receiving email</span>
+        <input id="email-draft" type="email" value="${esc(emailDraft)}" placeholder="you@yourstudio.com" autocomplete="email">
+      </label>
+      <div class="choice">
+        <button type="button" class="btn primary" id="email-save-go">Save email and continue</button>
+        <button type="button" class="btn ghost" id="email-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderSetupPin() {
+  const title = setupStage === "confirm" ? "Enter the same PIN again" : "Set a designer PIN for this iPad";
+  const lede = setupStage === "confirm"
+    ? "Confirm the 4-digit PIN. Each colleague should set their own PIN on their own iPad."
+    : "Before the client form can be used, set a 4-digit PIN for designer review, saved PDFs, and settings. It is stored only on this iPad and is a casual lock, not strong security.";
+  const dotsSrc = setupStage === "confirm" ? pinBuffer : pinBuffer;
+  const dots = [0,1,2,3].map(i => `<i class="${i < dotsSrc.length ? "filled" : ""}"></i>`).join("");
+  const keys = [1,2,3,4,5,6,7,8,9,"",0,"⌫"].map(k => {
+    if (k === "") return `<span></span>`;
+    const cls = k === "⌫" ? "pin-del" : "";
+    return `<button type="button" class="${cls}" data-setup-pin="${esc(String(k))}">${k}</button>`;
+  }).join("");
+  return `${headerBar("Designer setup", true)}
+    <div class="card center-panel">
+      <h2>${esc(title)}</h2>
+      <p>${esc(lede)}</p>
+      <div class="pin-dots" aria-label="PIN progress">${dots}</div>
+      ${pinError ? `<div class="notice err">${esc(pinError)}</div>` : ""}
+      <div class="pin-grid">${keys}</div>
+    </div>`;
+}
+
+function handleSetupPin(key) {
+  if (key === "⌫") {
+    pinBuffer = pinBuffer.slice(0, -1);
+    pinError = "";
+    render();
+    return;
+  }
+  if (!/^\d$/.test(key)) return;
+  if (pinBuffer.length >= 4) return;
+  pinBuffer += key;
+  pinError = "";
+  if (pinBuffer.length < 4) { render(); return; }
+  if (setupStage === "create") {
+    setupPinFirst = pinBuffer;
+    pinBuffer = "";
+    setupStage = "confirm";
+    render();
+    return;
+  }
+  if (pinBuffer !== setupPinFirst) {
+    pinError = "Those numbers did not match. Please set the PIN again.";
+    pinBuffer = "";
+    setupPinFirst = "";
+    setupStage = "create";
+    render();
+    return;
+  }
+  settings.pin = pinBuffer;
+  settings.pinSetAt = new Date().toISOString();
+  persistSettings();
+  pinBuffer = "";
+  setupPinFirst = "";
+  setupStage = "create";
+  unlockedThisSession = true;
+  toast = "PIN saved on this iPad. Add a receiving email in Settings when you are ready.";
+  render();
+}
+
+let savedPdfCache = [];
+
+async function openSavedPdfs() {
+  designerPage = "saved-pdfs";
+  showSaveChoice = false;
+  try { savedPdfCache = await idbListPdfs(); }
+  catch (e) { savedPdfCache = []; toast = "Could not read saved PDFs on this iPad."; }
+  render();
+}
+
+function renderSavedPdfs() {
+  const rows = (savedPdfCache || []).map(r => {
+    const when = formatWhen(r.createdAt);
+    const kb = r.size ? Math.max(1, Math.round(r.size / 1024)) + " KB" : "";
+    return `<article class="pdf-row">
+      <strong>${esc(r.clientName || "Client")}</strong>
+      <div class="meta">${esc(when)}${r.address ? " · " + esc(r.address) : ""} · ${esc(r.filename || "")} · ${esc(kb)}</div>
+      <div class="row-actions">
+        <button type="button" class="btn secondary" data-pdf-view="${esc(r.id)}">Open</button>
+        <button type="button" class="btn sage" data-pdf-share="${esc(r.id)}">Email / share</button>
+        <button type="button" class="btn danger" data-pdf-del="${esc(r.id)}">Delete</button>
+      </div>
+    </article>`;
+  }).join("");
+  const empty = `<div class="notice info">No briefs saved on this iPad yet. In a review, tap Save and choose Save in app or Both.</div>`;
+  const viewer = viewingPdf ? `<div class="pdf-viewer no-print">
+      <div class="viewer-bar">
+        <span>${esc(viewingPdf.name || "Brief")}</span>
+        <button type="button" class="btn secondary" id="btn-close-viewer">Close</button>
+      </div>
+      <iframe title="Saved brief" src="${esc(viewingPdf.url)}"></iframe>
+    </div>` : "";
+  return `${headerBar("Saved PDFs", true)}
+    <div class="toolbar no-print">
+      <button type="button" class="btn secondary" id="btn-back-review-page">Back to review</button>
+      <button type="button" class="btn secondary" id="btn-settings">Settings</button>
+      <button type="button" class="btn secondary" id="btn-lock">Lock designer notes</button>
+    </div>
+    <div class="card">
+      <h2 class="step-title">Saved PDFs</h2>
+      <p class="lede">Copies stored on this iPad only. iOS may evict website storage if this Home Screen app goes unused for weeks, so email a copy as a backup.</p>
+      ${rows || empty}
+    </div>
+    ${viewer}`;
+}
+
+function renderSettings() {
+  const email = esc(settingsDraft.email);
+  return `${headerBar("Settings", true)}
+    <div class="toolbar no-print">
+      <button type="button" class="btn secondary" id="btn-back-review-page">Back to review</button>
+      <button type="button" class="btn secondary" id="btn-saved">Saved PDFs</button>
+      <button type="button" class="btn secondary" id="btn-lock">Lock designer notes</button>
+    </div>
+    <div class="card">
+      <h2 class="step-title">This iPad's designer settings</h2>
+      <p class="lede">Each colleague sets their own receiving email and PIN on their own device. Nothing here is shared, and no studio-wide address is built into the app.</p>
+      ${settingsMsg ? `<div class="notice ok">${esc(settingsMsg)}</div>` : ""}
+      <div class="grid two">
+        <label class="field span-2"><span>Receiving email</span>
+          <input id="settings-email" type="email" value="${email}" placeholder="Leave blank until you are ready" autocomplete="email">
+          <span class="hint">Used to prefill Mail or a mailto draft. The share sheet still needs you to pick Mail. A mailto draft cannot attach the PDF.</span>
+        </label>
+      </div>
+      <div class="actions" style="position:static">
+        <button type="button" class="btn sage" id="btn-save-email">Save email</button>
+      </div>
+      <h3 style="margin:22px 0 8px;font-size:22px">Change PIN</h3>
+      <div class="grid two">
+        <label class="field"><span>Current PIN</span>
+          <input id="settings-current-pin" type="password" inputmode="numeric" maxlength="4" value="${esc(settingsDraft.currentPin)}" autocomplete="off">
+        </label>
+        <span></span>
+        <label class="field"><span>New 4-digit PIN</span>
+          <input id="settings-new-pin" type="password" inputmode="numeric" maxlength="4" value="${esc(settingsDraft.newPin)}" autocomplete="off">
+        </label>
+        <label class="field"><span>Confirm new PIN</span>
+          <input id="settings-confirm-pin" type="password" inputmode="numeric" maxlength="4" value="${esc(settingsDraft.confirmPin)}" autocomplete="off">
+        </label>
+      </div>
+      <div class="actions" style="position:static">
+        <button type="button" class="btn primary" id="btn-change-pin">Update PIN</button>
+      </div>
+      <div class="notice info">The PIN only stops a casual glance on a handed-over iPad. It is stored on this device, not in a cloud account.</div>
+    </div>`;
+}
+
+function saveSettingsEmail() {
+  const email = (settingsDraft.email || "").trim();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    settingsMsg = "";
+    toast = "That email does not look valid.";
+    render();
+    return;
+  }
+  settings.email = email;
+  persistSettings();
+  settingsMsg = email ? "Receiving email saved on this iPad." : "Receiving email cleared on this iPad.";
+  toast = "";
+  render();
+}
+
+function changeSettingsPin() {
+  const current = (settingsDraft.currentPin || "").trim();
+  const next = (settingsDraft.newPin || "").trim();
+  const confirmPin = (settingsDraft.confirmPin || "").trim();
+  if (current !== settings.pin) {
+    toast = "The current PIN is not correct.";
+    settingsMsg = "";
+    render();
+    return;
+  }
+  if (!/^\d{4}$/.test(next)) {
+    toast = "The new PIN must be exactly four digits.";
+    render();
+    return;
+  }
+  if (next !== confirmPin) {
+    toast = "The new PIN and confirmation do not match.";
+    render();
+    return;
+  }
+  settings.pin = next;
+  settings.pinSetAt = new Date().toISOString();
+  persistSettings();
+  settingsDraft.currentPin = "";
+  settingsDraft.newPin = "";
+  settingsDraft.confirmPin = "";
+  settingsMsg = "PIN updated on this iPad.";
+  toast = "";
+  render();
+}
+
+function savePdf() {
+  /* Kept as a test-friendly alias: build a PDF and download it, without skipping the Save menu in the UI. */
+  const payload = generatePdf();
+  if (!payload || payload.error) {
+    toast = "Could not build the PDF.";
+    render();
+    return;
+  }
+  downloadPdfBlob(payload.blob, payload.name);
+  markPdfSaved();
+  toast = "PDF downloaded as " + payload.name + ".";
+  render();
+}
+
+function emailBrief() {
+  /* Test/legacy alias: share or fall back, after generating a PDF. */
+  const payload = generatePdf();
+  if (!payload || payload.error) {
+    toast = "Could not build the PDF.";
+    render();
+    return;
+  }
+  return shareOrFallbackPdf(payload);
+}
+
+function renderPrintReport() {
+  const sections = reportSections().map(sec => {
+    const sid = sectionIdFromTitle(sec.title);
+    const rows = sec.rows.map(r => {
+      const flag = r.flagged ? `<span class="flag-tag">Need more detail</span>` : "";
+      const v = r.value && String(r.value).trim() ? esc(r.value) : "<span class=\"empty\">—</span>";
+      return `<div class="field" style="margin-bottom:10px"><div class="lbl">${esc(r.label)}${flag}</div><div class="answer">${v}</div></div>`;
+    }).join("");
+    const note = state.designer.notes && state.designer.notes[sid];
+    const noteHtml = note && note.trim() ? `<div class="field"><div class="lbl">Designer notes</div><div class="answer">${esc(note)}</div></div>` : "";
+    const customs = (state.designer.custom || []).filter(c => c.sectionId === sid && ((c.question||"").trim() || (c.answer||"").trim()))
+      .map(c => `<div class="field"><div class="lbl">Supplemental: ${esc(c.question || "Question")}</div><div class="answer">${esc(c.answer || "—")}</div></div>`).join("");
+    return `<section class="room-card"><h3>${esc(sec.title)}</h3>${rows}${noteHtml}${customs}</section>`;
+  }).join("");
+  return `${headerBar("Client brief", true)}
+    <div class="card" id="print-report">
+      <h2 class="step-title">Client intake brief</h2>
+      <p class="lede">${esc(valText(state.answers.clientNames) || "Client")} · ${esc(valText(state.answers.address) || "No address yet")}<br>
+      Submitted ${esc(state.submittedAt ? formatWhen(state.submittedAt) : "—")}</p>
+      ${sections}
+      <div class="actions no-print">
+        <button type="button" class="btn secondary" id="btn-back-review">Back to review</button>
+        <button type="button" class="btn sage" id="btn-do-print">Print / Save as PDF</button>
+      </div>
+    </div>`;
+}
+
+function textSummary() {
+  let t = briefTitle() + "\n\n";
+  reportSections().forEach(sec => {
+    t += sec.title.toUpperCase() + "\n";
+    sec.rows.forEach(r => { t += r.label + ": " + (r.value || "—") + (r.flagged ? " [NEEDS MORE DETAIL]" : "") + "\n"; });
+    t += "\n";
+  });
+  return t;
+}
+
+function exportJson() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename().replace(/\.pdf$/, ".json");
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function importJson(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!parsed || typeof parsed !== "object") throw new Error("Invalid file");
+      state = Object.assign(blankState(), parsed);
+      if (!state.designer) state.designer = { notes: {}, flags: {}, custom: [] };
+      if (state.phase === "designer-review") state.phase = "handed-back";
+      persist();
+      toast = "Backup imported. Unlock with the designer PIN to review.";
+      render();
+    } catch (e) {
+      toast = "Could not import that file. Use a JSON backup exported from this app.";
+      render();
+    }
+  };
+  reader.readAsText(file);
+}
+
+function startNewClient() {
+  const pdfOk = !!state.pdfSavedAt;
+  const msg = pdfOk
+    ? "This clears all answers and designer notes on this iPad and starts a blank form for the next client. The PIN, receiving email, and saved PDFs on this iPad stay. Continue?"
+    : "You have not saved a PDF of this brief yet. Starting a new client will erase the current answers on this iPad. The PIN, receiving email, and saved PDFs stay. Continue anyway?";
+  if (!confirm(msg)) return;
+  try { localStorage.removeItem(CONFIG.STORAGE_KEY); } catch (e) {}
+  state = blankState();
+  pinBuffer = "";
+  pinError = "";
+  unlockedThisSession = false;
+  showPrintReport = false;
+  designerPage = "review";
+  showSaveChoice = false;
+  showEmailPrompt = false;
+  pendingSaveAction = null;
+  pendingReshareId = null;
+  if (viewingPdf && viewingPdf.url) URL.revokeObjectURL(viewingPdf.url);
+  viewingPdf = null;
+  toast = "Ready for a new client.";
+  render();
+}
+
+function submitClient() {
+  const name = valText(state.answers.clientNames).trim();
+  if (!name) {
+    toast = "Please add at least a name before handing the iPad back.";
+    state.step = 0;
+    render();
+    return;
+  }
+  if (!confirm("Submit these answers and hand the iPad back to your designer?")) return;
+  state.submittedAt = new Date().toISOString();
+  state.phase = "handed-back";
+  pinBuffer = "";
+  pinError = "";
+  persist();
+  render();
+}
+
+function handlePin(key) {
+  if (key === "⌫") {
+    pinBuffer = pinBuffer.slice(0, -1);
+    pinError = "";
+    render();
+    return;
+  }
+  if (!/^\d$/.test(key)) return;
+  if (pinBuffer.length >= 4) return;
+  pinBuffer += key;
+  pinError = "";
+  render();
+  if (pinBuffer.length === 4) {
+    if (settings.pin && pinBuffer === settings.pin) {
+      state.phase = "designer-review";
+      designerPage = "review";
+      unlockedThisSession = true;
+      pinBuffer = "";
+      persist();
+      render();
+    } else {
+      pinError = "That PIN is not correct. Try again.";
+      pinBuffer = "";
+      render();
+    }
+  }
+}
+
+/* ---------- main render / events ---------- */
+
+function onClick(root, selector, fn) {
+  const el = root.querySelector(selector);
+  if (el) el.addEventListener("click", fn);
+}
+
+function openSettings() {
+  designerPage = "settings";
+  showSaveChoice = false;
+  showEmailPrompt = false;
+  settingsDraft = {
+    email: settings.email || "",
+    currentPin: "",
+    newPin: "",
+    confirmPin: ""
+  };
+  settingsMsg = "";
+  render();
+}
+
+async function viewSavedPdf(id) {
+  try {
+    const rec = await idbGetPdf(id);
+    if (!rec) { toast = "That PDF could not be opened."; render(); return; }
+    if (viewingPdf && viewingPdf.url) URL.revokeObjectURL(viewingPdf.url);
+    const blob = rec.blob instanceof Blob ? rec.blob : new Blob([rec.blob], { type: "application/pdf" });
+    viewingPdf = { id: id, name: rec.filename || rec.clientName || "Brief", url: URL.createObjectURL(blob) };
+    render();
+  } catch (e) {
+    toast = "That PDF could not be opened.";
+    render();
+  }
+}
+
+function closeViewer() {
+  if (viewingPdf && viewingPdf.url) URL.revokeObjectURL(viewingPdf.url);
+  viewingPdf = null;
+  render();
+}
+
+async function shareSavedPdf(id) {
+  if (!designerEmail()) {
+    pendingReshareId = id;
+    emailDraft = "";
+    showEmailPrompt = true;
+    render();
+    return;
+  }
+  try {
+    const rec = await idbGetPdf(id);
+    if (!rec) { toast = "That PDF could not be shared."; render(); return; }
+    const blob = rec.blob instanceof Blob ? rec.blob : new Blob([rec.blob], { type: "application/pdf" });
+    const name = rec.filename || "brief.pdf";
+    const file = new File([blob], name, { type: "application/pdf" });
+    const result = await shareOrFallbackPdf({ file: file, blob: blob, name: name, bytes: rec.size || blob.size });
+    if (result && result.aborted) toast = "The share sheet was cancelled.";
+    else if (result && result.method === "share" && result.ok) toast = "The iPad share sheet opened — choose Mail to send the PDF attached.";
+    else if (result && result.method === "fallback") toast = "The PDF was downloaded; a mail draft was opened. mailto cannot attach files — please attach the PDF yourself.";
+    render();
+  } catch (e) {
+    toast = "That PDF could not be shared.";
+    render();
+  }
+}
+
+async function deleteSavedPdf(id) {
+  if (!confirm("Delete this saved PDF from this iPad? This cannot be undone.")) return;
+  try {
+    if (viewingPdf && viewingPdf.id === id) {
+      if (viewingPdf.url) URL.revokeObjectURL(viewingPdf.url);
+      viewingPdf = null;
+    }
+    await idbDeletePdf(id);
+    toast = "PDF deleted from this iPad.";
+    await openSavedPdfs();
+  } catch (e) {
+    toast = "That PDF could not be deleted.";
+    render();
+  }
+}
+
+function lockDesigner() {
+  state.phase = "handed-back";
+  designerPage = "review";
+  pinBuffer = "";
+  showSaveChoice = false;
+  showEmailPrompt = false;
+  pendingSaveAction = null;
+  pendingReshareId = null;
+  if (viewingPdf && viewingPdf.url) URL.revokeObjectURL(viewingPdf.url);
+  viewingPdf = null;
+  persist();
+  render();
+}
+
+function render() {
+  const root = document.getElementById("app");
+  let html = "";
+  if (!pinIsSet()) html = renderSetupPin();
+  else if (showPrintReport) html = renderPrintReport();
+  else if (state.phase === "handed-back") html = renderHandedBack();
+  else if (state.phase === "designer-review") {
+    if (designerPage === "saved-pdfs") html = renderSavedPdfs();
+    else if (designerPage === "settings") html = renderSettings();
+    else html = renderDesignerReview();
+  } else html = renderClientForm();
+
+  if (showSaveChoice) html += renderSaveChoice();
+  if (showEmailPrompt) html += renderEmailPrompt();
+  if (toast) html = `<div class="notice info" id="toast">${esc(toast)}</div>` + html;
+  root.innerHTML = html;
+
+  bindTextFields(root);
+  bindRoomFields(root);
+  bindDesignerBlocks(root);
+
+  root.querySelectorAll("[data-goto]").forEach(el => {
+    el.addEventListener("click", () => { state.step = Number(el.getAttribute("data-goto")); persist(); render(); });
+  });
+  onClick(root, "#btn-back", () => { if (state.step > 0) { state.step -= 1; persist(); render(); } });
+  onClick(root, "#btn-next", () => { if (state.step < STEPS.length - 1) { state.step += 1; persist(); render(); } });
+  onClick(root, "#btn-submit", submitClient);
+
+  root.querySelectorAll("[data-pin]").forEach(el => {
+    el.addEventListener("click", () => handlePin(el.getAttribute("data-pin")));
+  });
+  root.querySelectorAll("[data-setup-pin]").forEach(el => {
+    el.addEventListener("click", () => handleSetupPin(el.getAttribute("data-setup-pin")));
+  });
+
+  onClick(root, "#btn-lock", lockDesigner);
+  onClick(root, "#btn-save", () => { toast = ""; openSaveChoice(); });
+  onClick(root, "#btn-print", () => { showPrintReport = true; render(); });
+  onClick(root, "#btn-back-review", () => { showPrintReport = false; render(); });
+  onClick(root, "#btn-do-print", () => { markPdfSaved(); window.print(); });
+  onClick(root, "#btn-reset", startNewClient);
+  onClick(root, "#btn-export", exportJson);
+  const im = root.querySelector("#btn-import");
+  const file = root.querySelector("#import-file");
+  if (im && file) {
+    im.addEventListener("click", () => file.click());
+    file.addEventListener("change", () => { if (file.files && file.files[0]) importJson(file.files[0]); file.value = ""; });
+  }
+
+  onClick(root, "#btn-saved", () => { toast = ""; openSavedPdfs(); });
+  onClick(root, "#btn-settings", () => { toast = ""; openSettings(); });
+  onClick(root, "#btn-back-review-page", () => {
+    designerPage = "review";
+    if (viewingPdf && viewingPdf.url) URL.revokeObjectURL(viewingPdf.url);
+    viewingPdf = null;
+    render();
+  });
+
+  onClick(root, "#choice-email", () => chooseSaveAction("email"));
+  onClick(root, "#choice-app", () => chooseSaveAction("app"));
+  onClick(root, "#choice-both", () => chooseSaveAction("both"));
+  onClick(root, "#choice-cancel", closeOverlays);
+  const saveOverlay = root.querySelector("#save-overlay");
+  if (saveOverlay) saveOverlay.addEventListener("click", (e) => { if (e.target === saveOverlay) closeOverlays(); });
+
+  const emailDraftEl = root.querySelector("#email-draft");
+  if (emailDraftEl) emailDraftEl.addEventListener("input", () => { emailDraft = emailDraftEl.value; });
+  onClick(root, "#email-save-go", saveEmailAndContinue);
+  onClick(root, "#email-cancel", () => {
+    showEmailPrompt = false;
+    pendingSaveAction = null;
+    pendingReshareId = null;
+    render();
+  });
+  const emailOverlay = root.querySelector("#email-overlay");
+  if (emailOverlay) emailOverlay.addEventListener("click", (e) => {
+    if (e.target === emailOverlay) {
+      showEmailPrompt = false;
+      pendingSaveAction = null;
+      pendingReshareId = null;
+      render();
+    }
+  });
+
+  const se = root.querySelector("#settings-email");
+  if (se) se.addEventListener("input", () => { settingsDraft.email = se.value; });
+  const scp = root.querySelector("#settings-current-pin");
+  if (scp) scp.addEventListener("input", () => { settingsDraft.currentPin = scp.value; });
+  const snp = root.querySelector("#settings-new-pin");
+  if (snp) snp.addEventListener("input", () => { settingsDraft.newPin = snp.value; });
+  const scf = root.querySelector("#settings-confirm-pin");
+  if (scf) scf.addEventListener("input", () => { settingsDraft.confirmPin = scf.value; });
+  onClick(root, "#btn-save-email", saveSettingsEmail);
+  onClick(root, "#btn-change-pin", changeSettingsPin);
+
+  root.querySelectorAll("[data-pdf-view]").forEach(el => {
+    el.addEventListener("click", () => viewSavedPdf(el.getAttribute("data-pdf-view")));
+  });
+  root.querySelectorAll("[data-pdf-share]").forEach(el => {
+    el.addEventListener("click", () => shareSavedPdf(el.getAttribute("data-pdf-share")));
+  });
+  root.querySelectorAll("[data-pdf-del]").forEach(el => {
+    el.addEventListener("click", () => deleteSavedPdf(el.getAttribute("data-pdf-del")));
+  });
+  onClick(root, "#btn-close-viewer", closeViewer);
+}
+
+load();
+render();
+
+window.MomoIntake = {
+  get CONFIG() { return CONFIG; },
+  get state() { return state; },
+  get settings() { return settings; },
+  load, persist, persistSettings, render, savePdf, generatePdf,
+  openSaveChoice, chooseSaveAction, runPendingSave, shareOrFallbackPdf,
+  savePdfInApp, idbListPdfs, idbGetPdf, designerEmail, pinIsSet,
+  blankState, startNewClient, submitClient, handlePin, handleSetupPin,
+  reportSections, openSavedPdfs, openSettings
+};
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").then((reg) => {
+    window.__momoSW = { registered: true, scope: reg.scope };
+  }).catch((err) => {
+    window.__momoSW = { registered: false, error: String(err) };
+    console.warn("Service worker registration failed", err);
+  });
+} else {
+  window.__momoSW = { registered: false, error: "unsupported" };
+}
+
+  </script>
+</body>
+</html>
